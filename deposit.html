@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alke Wallet - Depositar</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="page-header">
+    <div class="d-flex align-items-center mb-2">
+      <a href="menu.html" style="color: white; text-decoration: none; font-size: 20px; margin-right: 12px;">←</a>
+      <h2 class="mb-0">Depositar fondos</h2>
+    </div>
+    <p style="font-size: 13px; opacity: 0.85; margin: 0;">Agregá dinero a tu wallet</p>
+  </div>
+
+  <div class="container py-4" style="max-width: 480px;">
+
+    <!-- TARJETA DE CONTENIDO -->
+    <div class="page-content">
+
+      <!-- SALDO ACTUAL -->
+      <div class="text-center mb-4">
+        <p style="font-size: 13px; color: var(--text-gray);">Saldo actual</p>
+        <p style="font-size: 32px; font-weight: 700; color: var(--text-dark);" id="saldoActual">$0</p>
+      </div>
+
+      <hr style="border-color: var(--pink-soft); margin-bottom: 25px;">
+
+      <!-- FORMULARIO DE DEPÓSITO -->
+      <form id="depositForm" novalidate>
+
+        <div class="mb-4">
+          <label for="monto" class="form-label">Monto a depositar</label>
+          <div class="input-group">
+            <span class="input-group-text" style="background: var(--pink-soft); border-color: var(--pink-card); color: var(--text-dark); font-weight: 600;">$</span>
+            <input
+              type="number"
+              class="form-control"
+              id="monto"
+              placeholder="0"
+              min="1"
+            >
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="descripcion" class="form-label">Descripción <span style="color: var(--text-gray); font-weight: 400;">(opcional)</span></label>
+          <input
+            type="text"
+            class="form-control"
+            id="descripcion"
+            placeholder="Ej: Sueldo, transferencia, etc."
+          >
+        </div>
+
+        <!-- Mensaje de error -->
+        <p class="error-msg" id="errorMsg">⚠️ Ingresá un monto válido mayor a 0.</p>
+        <!-- Mensaje de éxito -->
+        <p id="successMsg" style="color: #4caf50; font-size: 13px; display: none;">✅ Depósito realizado con éxito!</p>
+
+        <button type="submit" class="btn-pink">💰 Realizar depósito</button>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <!-- JS propio -->
+  <script src="js/deposit.js"></script>
+
+</body>
+</html>
