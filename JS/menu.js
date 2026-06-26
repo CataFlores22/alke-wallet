@@ -1,27 +1,17 @@
-// menu.js
-
 $(document).ready(function () {
 
-  // ── PROTECCIÓN DE RUTA ──────────────────────────────────────────
-  // Si no hay usuario logueado en localStorage, volvemos al login
   const usuarioActivo = localStorage.getItem("usuarioActivo");
   if (!usuarioActivo) {
     window.location.href = "login.html";
     return;
   }
 
-  // ── SALUDO ──────────────────────────────────────────────────────
-  // Mostramos el email antes del @ como nombre
   const nombre = usuarioActivo.split("@")[0];
   $("#usuarioNombre").text(nombre);
 
-  // ── SALDO ───────────────────────────────────────────────────────
-  // Leemos el saldo guardado en localStorage (o 0 si no existe)
   const saldo = parseFloat(localStorage.getItem("saldo")) || 0;
   $("#saldoTotal").text("$" + saldo.toLocaleString("es-CL"));
 
-  // ── TRANSACCIONES ───────────────────────────────────────────────
-  // Leemos el historial guardado (o array vacío si no hay nada)
   const transacciones = JSON.parse(localStorage.getItem("transacciones")) || [];
 
   if (transacciones.length === 0) {
@@ -29,7 +19,7 @@ $(document).ready(function () {
       "<p style='color: var(--text-gray); font-size: 13px; text-align: center;'>Aún no hay movimientos.</p>"
     );
   } else {
-    // Mostramos las últimas 5 transacciones (las más recientes primero)
+  
     const ultimas = transacciones.slice(-5).reverse();
 
     ultimas.forEach(function (t) {
@@ -55,7 +45,6 @@ $(document).ready(function () {
     });
   }
 
-  // ── CERRAR SESIÓN ───────────────────────────────────────────────
   $("#btnLogout").on("click", function () {
     localStorage.removeItem("usuarioActivo");
     window.location.href = "login.html";

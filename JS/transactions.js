@@ -1,18 +1,15 @@
-// transactions.js
-
 $(document).ready(function () {
 
-  // ── PROTECCIÓN DE RUTA ──────────────────────────────────────────
   const usuarioActivo = localStorage.getItem("usuarioActivo");
   if (!usuarioActivo) {
     window.location.href = "login.html";
     return;
   }
 
-  // ── LEER TRANSACCIONES ───────────────────────────────────────────
+
   const transacciones = JSON.parse(localStorage.getItem("transacciones")) || [];
 
-  // ── CALCULAR TOTALES ─────────────────────────────────────────────
+
   let totalIngresos = 0;
   let totalEgresos  = 0;
 
@@ -27,8 +24,7 @@ $(document).ready(function () {
   $("#totalIngresos").text("$" + totalIngresos.toLocaleString("es-CL"));
   $("#totalEgresos").text("$" + totalEgresos.toLocaleString("es-CL"));
 
-  // ── RENDERIZAR TRANSACCIONES ─────────────────────────────────────
-  // Recibe un array y lo dibuja en pantalla (más recientes primero)
+
   function renderizar(lista) {
     $("#listaTransacciones").empty();
 
@@ -39,7 +35,7 @@ $(document).ready(function () {
       return;
     }
 
-    // Invertimos para mostrar los más recientes primero
+
     const listaInvertida = lista.slice().reverse();
 
     listaInvertida.forEach(function (t) {
@@ -65,33 +61,32 @@ $(document).ready(function () {
     });
   }
 
-  // Mostramos todas al cargar
+
   renderizar(transacciones);
 
-  // ── FILTROS ──────────────────────────────────────────────────────
-  // Botón "Todos"
+
   $("#filtroTodos").on("click", function () {
-    $(".btn-filtro").removeClass("active");  // Sacamos active de todos
-    $(this).addClass("active");              // Lo ponemos solo en este
+    $(".btn-filtro").removeClass("active");  
+    $(this).addClass("active");              
     renderizar(transacciones);
   });
 
-  // Botón "Ingresos"
+
   $("#filtroIngresos").on("click", function () {
     $(".btn-filtro").removeClass("active");
     $(this).addClass("active");
-    // Filtramos solo los ingresos
+   
     const soloIngresos = transacciones.filter(function (t) {
       return t.tipo === "ingreso";
     });
     renderizar(soloIngresos);
   });
 
-  // Botón "Egresos"
+  
   $("#filtroEgresos").on("click", function () {
     $(".btn-filtro").removeClass("active");
     $(this).addClass("active");
-    // Filtramos solo los egresos
+    
     const soloEgresos = transacciones.filter(function (t) {
       return t.tipo === "egreso";
     });
